@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Choose a place on Earth and watch its night sky from sunset to sunrise. Discover constellations, follow planets and see two hours of star trails.">
+<meta name="theme-color" content="#050914"><title>Sidereal — Night sky explorer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f8d69c' d='M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body data-view="earth">
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="stars" tabindex="0" aria-label="Interactive Earth. Use arrow keys to rotate, plus and minus to zoom. Use the location button to select a place."></canvas>
+<div id="vignette"></div>
+<header>
+<div class="brand">
+<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<ellipse cx="24" cy="24" rx="23" ry="8" transform="rotate(-37 24 24)" stroke="currentColor" stroke-width="1.15"/>
+<path d="M24 2C25.9 20.5 27 21.7 41 24 27 25.8 25.6 27.1 24 46 22.4 27.1 21 25.8 7 24 21 21.7 22 20.5 24 2Z" fill="currentColor"/>
+<circle cx="9.5" cy="11.5" r="1.6" fill="currentColor"/></svg>
+<span>SIDEREAL</span></div>
+<nav aria-label="View" class="glass">
+<button id="earth" data-icon="earth" aria-pressed="true">Earth</button>
+<button id="sky" data-icon="sky" aria-pressed="false">Night sky</button>
+</nav>
+<div class="utilities">
+<button id="sound" class="circle" data-icon="mute" aria-pressed="false" title="Ambient sound"></button>
+<button id="full" class="circle" data-icon="expand" title="Full screen"></button>
+<button id="info" class="circle" data-icon="info" title="Guide and credits"></button>
+</div>
+</header>
+
+<section class="earthView" aria-label="Observation settings">
+<div id="place">
+<div class="eyebrow"><span></span>Observing from</div>
+<h1><button id="choose" aria-label="Choose location"><span id="city">Munich</span><i data-icon="down"></i></button></h1>
+<div id="coords"><span id="country">Germany</span><b>·</b><span id="coordinate"></span></div>
+<div class="dateRow">
+<button id="when" data-icon="date" title="Choose evening and time"><span id="evening"></span></button>
+<button id="clock" data-icon="clock" title="Change local time or time zone"><span id="localTime"></span></button>
+</div>
+<button id="enter" class="primary"><span>Explore night sky</span><i data-icon="right"></i></button>
+<p id="timeNote"></p>
+</div>
+<button id="pin" title="Explore this location"><i></i><span id="tag"></span></button>
+<div id="moonInfo"><canvas width="96" height="96" id="moon"></canvas><div><strong id="phase"></strong><small id="illumination"></small></div></div>
+<div class="hints"><span data-icon="move">Drag to rotate</span><b></b><span data-icon="mouse">Scroll to zoom</span><b></b><span data-icon="pin">Click to select</span></div>
+</section>
+<div class="zoom glass">
+<button data-icon="plus" id="plus" title="Zoom in"></button>
+<button data-icon="minus" id="minus" title="Zoom out"></button>
+<button data-icon="locate" id="reset" title="Recenter view"></button>
+</div>
+<section class="skyView" aria-label="Sky controls">
+<div id="skySite">
+<button id="site" data-icon="pin"><span></span><i data-icon="down"></i></button>
+<button id="look" data-icon="search">Find in sky</button>
+</div>
+<div class="layers glass">
+<button id="lines" aria-pressed="true" data-icon="lines" title="Constellation lines">Lines</button>
+<button id="names" aria-pressed="true" data-icon="names" title="Show names">Names</button>
+<button id="trails" aria-pressed="false" data-icon="trails" title="Two hours of star trails">Trails</button>
+</div>
+<button id="pole" hidden class="glass" data-icon="locate">Face celestial pole</button>
+<aside id="detail" class="glass" hidden>
+<button class="close" title="Clear selection" data-icon="close"></button>
+<div class="eyebrow" id="kind"></div><h2 id="object"></h2>
+<p id="position"></p><p id="facts"></p>
+<button id="focus" data-icon="locate">Center in view</button>
+</aside>
+<div id="timeline" class="glass">
+<button id="moment" title="Change date and time"><strong id="hour"></strong><small id="day"></small></button>
+<div class="transport">
+<button id="restart" data-icon="rewind" title="Return to sunset"></button>
+<button id="play" data-icon="play" title="Play or pause"></button>
+<select aria-label="Playback speed" id="speed"><option value="0">Night in 30s</option><option value="1">Real time</option><option value="60">60×</option><option value="600">600×</option><option value="1800">1,800×</option><option value="3600">3,600×</option></select>
+</div>
+<div class="track">
+<input type="range" min="0" max="10000" value="0" id="slider" aria-label="Local time from sunset to sunrise">
+<div><span data-icon="sunset" id="set"><i></i></span><span data-icon="sunrise" id="rise"><i></i></span></div>
+</div>
+<button id="next" data-icon="next" title="Next night"><span>Next night</span></button>
+</div>
+</section>
+
+<button id="skip">Skip flight <i data-icon="right"></i></button>
+<div id="notice" role="status" hidden></div>
+<dialog id="searchBox">
+<button class="close" title="Close search" data-icon="close"></button>
+<h2 id="searchTitle"></h2>
+<label class="field" data-icon="search"><input id="query" placeholder="Search city or enter latitude, longitude" aria-label="Search" autocomplete="off"></label>
+<button id="geo" data-icon="locate">Use my location</button>
+<div id="list"></div>
+</dialog>
+<dialog id="dateBox">
+<button class="close" title="Close settings" data-icon="close"></button>
+<h2>Local time</h2>
+<form id="dateForm">
+<label>Evening of<input required type="date" min="1900-01-01" max="2100-12-31" id="date"></label>
+<label>Time<input required type="time" id="time"></label>
+<label>Time zone<select id="zone"></select></label>
+<p id="dateHint"></p>
+<div class="formRow"><button type="button" id="today">Tonight</button><button type="submit" class="primary">Apply</button></div>
+</form>
+</dialog>
+<dialog id="guide">
+<button class="close" title="Close guide" data-icon="close"></button>
+<h2>Sidereal</h2>
+<p><a href="https://github.com/grobmeier/sidereal" target="_blank" rel="noopener noreferrer">Source code on GitHub ↗</a></p>
+<p>Choose a place on Earth or search for a city. Select the local evening, then explore the sky from that spot.</p>
+<p>Enable ambient sound to hear <em>Parallax</em>. The piano pattern changes during the flight and under the stars. Select the same control to mute it.</p>
+<h3>Under the stars</h3>
+<p>Drag to look around. Scroll or pinch to zoom. Select a star to trace its constellation. Use Find in sky to locate an object.</p>
+<p>The clock runs from sunset to sunrise. Night in 30s plays the remaining night. Trails show two hours of stellar motion. Select Face celestial pole to see the centre of rotation.</p>
+<p>With the sky in focus, use the arrow keys to turn, + and − to zoom, and Space to play or pause. Press Escape to cancel the flight or clear a selection.</p>
+<h3>What you see</h3>
+<p>The sky assumes an open horizon and clear air. The time zone estimate at a pin can be inaccurate near borders. You can change it under Local time.</p>
+<p>The app uses catalogue positions at epoch J2000 and accounts for Earth's orientation. It omits atmospheric refraction for objects and individual stellar motion. Sunrise and sunset include standard refraction. Star brightness, the Moon's size, terrain, fine city lights and clouds are illustrative.</p>
+<details><summary>Data and credits</summary><pre><!--CREDITS--></pre></details>
+</dialog>
+<div id="loading" role="status"><div class="brand">SIDEREAL</div><p>Preparing the sky…</p></div>
+<script>/*SCRIPT*/</script>
+</body></html>

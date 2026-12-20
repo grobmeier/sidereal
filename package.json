@@ -1,0 +1,33 @@
+{
+  "name": "sidereal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:web": "node tools/build.mjs --web",
+    "test": "node --test",
+    "start": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "astronomy-engine": "2.1.19",
+    "luxon": "3.7.2",
+    "three": "0.180.0",
+    "tz-lookup": "6.1.25"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Explore the local night sky from a rotating Earth in a browser.",
+  "homepage": "https://grobmeier.solutions/sidereal/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grobmeier/sidereal.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,8 @@
+!public/
+!package-lock.json
+node_modules/
+.cache/
+output/
+dist/
+.DS_Store
+.playwright-cli/
